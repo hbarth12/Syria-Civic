@@ -9,8 +9,10 @@ changed = 0
 for name in ('styles.css', 'script.js'):
     m = re.search(r'["/]' + re.escape(name) + r'(\?v=[^"]*)"', home)
     version = m[1] if m else ''
-    pattern = re.compile(r'((?:href|src)="(?:\.\./)*)' + re.escape(name) + r'(?:\?v=[^"]*)?"')
     for page in OUT.rglob('*.html'):
+        # Only links that point at the site-wide file (dist/styles.css), not e.g. dreamland/styles.css.
+        up = '../' * (len(page.relative_to(OUT).parts) - 1)
+        pattern = re.compile(r'((?:href|src)="' + re.escape(up) + r')' + re.escape(name) + r'(?:\?v=[^"]*)?"')
         s = page.read_text(encoding='utf-8')
         t = pattern.sub(lambda m: m[1] + name + version + '"', s)
         if t != s:

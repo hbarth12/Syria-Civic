@@ -1,0 +1,220 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+# Saving a publication commits to GitHub; the "Build site" workflow then rebuilds dist/
+# and commits it, and Vercel deploys that commit.
+
+media:
+  input: uploads
+  output: /uploads
+  # Makes uploaded file names URL-safe. The build also copies every upload to a fixed,
+  # safe address (assets/publications/<slug>/...), so links work whatever the file is called.
+  rename: safe
+
+settings:
+  content:
+    # Keep any keys in the JSON that are not form fields.
+    merge: true
+
+content:
+  - name: publications
+    label: Publications
+    type: collection
+    path: content/publications
+    format: json
+    filename: '{fields.slug}.json'
+    view:
+      fields: [en.title, date, draft, featured]
+      primary: en.title
+      sort: [date, en.title]
+      search: [en.title, ar.title, en.author]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: >-
+          While ticked, this publication is not on the website. Untick it and save to publish.
+          The repository is public, so drafts can still be read on GitHub: don't save anything confidential.
+
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+        description: >-
+          Featured publications lead the homepage and the publications page (newest featured first).
+          The newest publications fill the remaining homepage spots.
+
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options:
+          values:
+            - { value: commentary, label: 'تعليق (Commentary)' }
+            - { value: memo, label: 'مذكرة (Memo)' }
+            - { value: policy-paper, label: 'ورقة سياسات (Policy Paper)' }
+            - { value: policy-analysis, label: 'تحليل سياساتي (Policy Analysis)' }
+
+      - name: slug
+        label: Web address (slug)
+        type: string
+        required: true
+        pattern:
+          regex: "^(?:[a-z0-9]+(?:-[a-z0-9]+)*|people's-assembly-government-accountability)$"
+          message: Use lowercase English letters, numbers and single hyphens, e.g. how-to-regulate-shamcash
+        description: >-
+          The page address: syriacivic.com/publications/<slug>/. Lowercase English letters, numbers and hyphens.
+          Don't change it after publishing: the old address would stop working.
+
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: monthOnly
+        label: Show month only
+        type: boolean
+        default: false
+        description: Show "July 2026" instead of "1 July 2026".
+
+      - name: source
+        label: Source or outlet
+        type: string
+        default: Syria Civic
+        description: >-
+          "Syria Civic" for our own work. For a piece published elsewhere, the outlet's name
+          (e.g. Middle East Institute); the page then says "Originally published by …".
+
+      - name: url
+        label: External link (optional)
+        type: string
+        description: >-
+          For pieces published elsewhere: the full address of the original article (https://…).
+          When filled in, the page shows "Read the full article at <outlet> ↗" instead of the PDF link.
+
+      - name: image
+        label: Image
+        type: image
+        required: true
+        description: >-
+          Shown on the article, the homepage and the publications page. JPEG, ideally under 1 MB and about
+          2000 pixels wide. Keep every upload under about 3 MB: larger files may fail to save.
+
+      - name: imageFit
+        label: Show the whole image (logos and icons)
+        type: boolean
+        default: false
+        description: Tick for logos or icons, so the image is shown whole on a white background instead of cropped.
+
+      - name: en
+        label: English
+        type: object
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: homepageTitle
+            label: Homepage headline (optional)
+            type: string
+            description: >-
+              A shorter headline for the homepage and the "In focus" spot. If empty, the title is used,
+              cut at the first colon.
+          - name: author
+            label: Authors
+            type: string
+            description: e.g. "Nadia Asaad and Lojean Hersi". If empty, the source is shown.
+          - name: readTime
+            label: Read time
+            type: string
+            description: e.g. "8 min read"
+          - name: topics
+            label: Topics
+            type: string
+            list: true
+            description: Used by the search box on the publications page.
+          - name: description
+            label: Short description (optional)
+            type: text
+            description: One or two sentences, shown under the title and on the publications page.
+          - name: imageAlt
+            label: Image description (alt text)
+            type: string
+            description: Describes the image for screen readers, e.g. "Students in a lecture hall at Damascus University".
+          - name: pdf
+            label: English PDF (optional)
+            type: file
+            options:
+              extensions: [pdf]
+            description: >-
+              Keep under about 3 MB (in Acrobat or Preview: "Reduce File Size"). Any file name works:
+              the site gives it a clean address.
+          - name: docx
+            label: Word file (.docx)
+            type: file
+            options:
+              extensions: [docx]
+            description: >-
+              Export from Google Docs with File > Download > Microsoft Word (.docx). Use Heading 2 for section
+              headings. Don't repeat the article title in the document. Footnotes will work.
+              Keep the file under about 3 MB.
+          - name: body
+            label: Article text (only for small edits to existing articles)
+            type: rich-text
+            description: >-
+              Don't paste from Google Docs. It makes everything bold. If a Word file is attached, it replaces this text.
+
+      - name: ar
+        label: العربية (Arabic)
+        type: object
+        fields:
+          - name: title
+            label: العنوان (Title)
+            type: string
+            description: Leave the Arabic title and text empty if there is no Arabic version yet.
+          - name: homepageTitle
+            label: عنوان الصفحة الرئيسية (Homepage headline, optional)
+            type: string
+          - name: author
+            label: الكتّاب (Authors)
+            type: string
+          - name: readTime
+            label: مدة القراءة (Read time)
+            type: string
+            description: e.g. "8 دقيقة قراءة"
+          - name: topics
+            label: المواضيع (Topics)
+            type: string
+            list: true
+          - name: description
+            label: وصف قصير (Short description, optional)
+            type: text
+          - name: imageAlt
+            label: وصف الصورة (Image description / alt text)
+            type: string
+          - name: pdf
+            label: ملف PDF بالعربية (Arabic PDF, optional)
+            type: file
+            options:
+              extensions: [pdf]
+            description: >-
+              Keep under about 3 MB. Arabic file names are fine: the site gives the file a clean address.
+              If empty, the Arabic page links to the English PDF.
+          - name: docx
+            label: ملف Word (Word file, .docx)
+            type: file
+            options:
+              extensions: [docx]
+            description: >-
+              Export from Google Docs with File > Download > Microsoft Word (.docx). Use Heading 2 for section
+              headings. Don't repeat the article title in the document. Footnotes will work.
+              Keep the file under about 3 MB.
+          - name: body
+            label: نص المقال (Article text, only for small edits to existing articles)
+            type: rich-text
+            description: >-
+              Don't paste from Google Docs. It makes everything bold. If a Word file is attached, it replaces this text.

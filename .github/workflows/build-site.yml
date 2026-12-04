@@ -1,0 +1,68 @@
+# Rebuilds dist/ whenever publications, uploads, scripts or the CMS config change
+# (for example after a save in Pages CMS), checks it, and commits the result.
+# Vercel deploys that commit. A failed check commits nothing, so the live site stays as it was.
+name: Build site
+
+on:
+  push:
+    paths:
+      - 'content/**'
+      - 'uploads/**'
+      - 'scripts/**'
+      - '.pages.yml'
+      - '.github/workflows/build-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One build at a time per branch; a newer save waits for the current build instead of cancelling it.
+concurrency:
+  group: build-site-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PANDOC_VERSION: '3.14'
+  PANDOC_SHA256: dedb81f20345b76d7168ba551d90abceb707977fece789a79874094fe3833915
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pandoc ${{ env.PANDOC_VERSION }}
+        run: |
+          curl -fsSL -o pandoc.deb "https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-1-amd64.deb"
+          echo "${PANDOC_SHA256}  pandoc.deb" | sha256sum -c -
+          sudo dpkg -i pandoc.deb
+          rm pandoc.deb
+          pandoc --version | head -1
+
+      - name: Build and check the site
+        run: python scripts/build_site.py
+
+      - name: Commit the rebuilt site
+        run: |
+          git add -A dist content/ar-review.txt
+          if git diff --cached --quiet; then
+            echo "Nothing changed in dist/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild site from ${GITHUB_SHA::7}"
+          # If someone saved again while this ran, replay on top and retry; the newer save
+          # starts its own build afterwards.
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+          done
+          exit 1

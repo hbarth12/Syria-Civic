@@ -19,15 +19,11 @@ body = '''<main id="main" class="about-page charter-page"><div class="charter-sh
 <section class="people-section" aria-labelledby="advisory-title"><h2 id="advisory-title">Advisory Board</h2><ul class="board-list"><li>Sameer Saboungi</li><li>Samir al Abdallah</li><li>John Balouziyeh</li></ul></section>
 <section class="charter-contact"><h2>Get in touch</h2><p>Help organize an event at Sada House, write for us, join our university network, or pitch a project of your own.</p><a href="mailto:info@syriacivic.com">info@syriacivic.com ↗</a></section>
 </div></main>'''
-import zipfile, json
+import json
 from html import escape
-with zipfile.ZipFile('/Users/haddonbarth/Downloads/NSLS-Website-Final-main (1).zip') as source:
-    team = json.loads(source.read('NSLS-Website-Final-main/ISLS/content/team-bilingual.json'))['team']
-entries=[]
-for person in team:
-    if person['section'] != 'staff': continue
-    t=person['en']
-    entries.append('<article><h3>'+escape(t['name'])+'</h3><p>'+escape(t['rosterRole'])+'</p></article>')
+# Team list (staff only), copied once from the NSLS export; edit content/team.json to change it.
+team = json.loads((root.parent / 'content/team.json').read_text())['team']
+entries=['<article><h3>'+escape(t['name'])+'</h3><p>'+escape(t['role'])+'</p></article>' for t in team]
 body=body.replace('TEAM_ENTRIES',''.join(entries))
 page = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About Us — Syria Civic</title><meta name="description" content="Syria Civic develops policy ideas, creates spaces for public debate, and helps people organize projects of their own."><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;900&amp;family=Source+Serif+4:opsz,wght@8..60,400;600&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="about.css"><link rel="icon" type="image/png" href="assets/favicon.png"></head><body><a class="skip-link" href="#main">Skip to content</a>'''
 (root/'about.html').write_text(page+header+body+footer+'<script src="script.js"></script></body></html>')

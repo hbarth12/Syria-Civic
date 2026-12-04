@@ -329,6 +329,24 @@
         "body": "مع توجه سوريا نحو إعادة الإعمار، اتخذت السلطات الجديدة بالفعل قرارا بالغ الأهمية بشأن من سيسيطر على اقتصاد ما بعد الحرب. ففي حزيران الماضي، أصدر الرئيس أحمد الشرع قانون الاستثمار رقم 114 بمرسوم رئاسي، وهو قانون روّج له لاحقا رئيس هيئة الاستثمار السورية طلال الهلالي أمام المستثمرين في [دبي](https://www.euronews.com/business/2026/02/16/syria-makes-investment-pitch-to-europe-as-new-law-promises-legal-firmness) و[لندن](https://www.hoganlovells.com/en/publications/syria-stands-with-the-investor-syria-launches-new-investment-arbitration-centre).\n\nتوفر شروط قانون الاستثمار مؤشرا مهما إلى طبيعة الاقتصاد السياسي الذي سيتشكل لاحقا. فهي تحدد من يستطيع الاستثمار، وبأي شروط، وبأي ضمانات، وبذلك ترسم حدود من يحصل على الوصول إلى أكثر قطاعات الاقتصاد ربحية.\n\nفي الحالة السورية، يمنح الإطار الجديد امتيازات واسعة ودائمة للمستثمرين، وهي حوافز سخية إلى حد قد يقيّد القدرة المالية المستقبلية للدولة. لكن بدلا من جعل هذه الحوافز متاحة على نطاق واسع، يحافظ القانون على النموذج السوري القديم القائم على الوصول إلى السوق عبر الدولة. فمن خلال الإبقاء على نظام ترخيص مركزي، يتيح للسلطات في دمشق تحديد المستثمرين الذين يستطيعون الوصول إلى الحوافز والأراضي والقطاعات الاستراتيجية، بما يركز الفرص الاقتصادية داخل دائرة ضيقة من الفاعلين المرتبطين سياسيا. وتتطلب معالجة هذه المخاطر تفكيك نظام الترخيص المركزي الذي ربط تاريخيا الوصول إلى الاستثمار بالقرب السياسي.\n",
         "label": "تعليق"
       }
+    },
+    {
+      "slug": "test-docx-en",
+      "type": "commentary",
+      "date": "2020-01-01",
+      "monthOnly": false,
+      "source": "Syria Civic",
+      "featured": false,
+      "url": "",
+      "image": "assets/nsls/uploads/damascus-university-internal-view.jpg",
+      "en": {
+        "title": "TEST docx – Bringing Syria’s Scholars Back In",
+        "author": "Vincent Sanfedele",
+        "readTime": "8 min read",
+        "description": "By creating pathways for remote teaching, temporary return and research collaboration, Syria can begin recovering the expertise lost through years of repression and war.",
+        "label": "Commentary"
+      },
+      "ar": {}
     }
   ]
 }

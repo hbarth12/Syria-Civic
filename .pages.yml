@@ -161,6 +161,7 @@ content:
             description: >-
               Export from Google Docs with File > Download > Microsoft Word (.docx). Use Heading 2 for section
               headings. Don't repeat the article title in the document. Footnotes will work.
+              Keep the file under about 3 MB.
           - name: body
             label: Article text (only for small edits to existing articles)
             type: rich-text
@@ -211,6 +212,7 @@ content:
             description: >-
               Export from Google Docs with File > Download > Microsoft Word (.docx). Use Heading 2 for section
               headings. Don't repeat the article title in the document. Footnotes will work.
+              Keep the file under about 3 MB.
           - name: body
             label: نص المقال (Article text, only for small edits to existing articles)
             type: rich-text

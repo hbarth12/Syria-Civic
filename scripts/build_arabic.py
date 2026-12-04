@@ -1,6 +1,6 @@
 from pathlib import Path
 from html.parser import HTMLParser
-from html import escape
+from html import escape,unescape
 from urllib.parse import urlsplit,unquote
 import json,re,os
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
@@ -9,6 +9,11 @@ records=json.loads((OUT/'content/nsls-publications.json').read_text())['publicat
 for r in records:
  for key in ['title','homepageTitle','description','author','label','imageAlt']:
   if r['en'].get(key) and r['ar'].get(key):M[r['en'][key]]=r['ar'][key]
+ if r['en'].get('label') and r['ar'].get('label'):M['In focus · '+r['en']['label']]='تحت المجهر · '+r['ar']['label']
+def arabic_count(n):
+ digits=str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+ return 'منشور واحد' if n==1 else 'منشوران' if n==2 else digits+(' منشورات' if 3<=n%100<=10 else ' منشوراً')
+M[f'{len(records)} publications']=arabic_count(len(records))
 # Titles without a supplied Arabic article still receive an Arabic listing label.
 M.update({'Can the People’s Assembly Hold the Government Accountable? Lessons from Syria’s First Ministerial Hearings':'هل يستطيع مجلس الشعب مساءلة الحكومة؟ دروس من أولى جلسات الاستماع الوزارية في سوريا','Can the People’s Assembly Hold the Government Accountable?':'هل يستطيع مجلس الشعب مساءلة الحكومة؟','Relative Power Within Syrian Legislature':'موازين القوى داخل السلطة التشريعية السورية','Nadia Asaad and Lojean Hersi':'نادية أسعد ولوجين هرسي','Sanjana Kumar':'سانجانا كومار','Vincent Sanfedele':'فينسنت سانفيديلي','Alexander C. Grenier':'ألكسندر سي. غرينييه','Al-Monitor':'المونيتور','Middle East Institute':'معهد الشرق الأوسط','Syria Civic — Imagining New Political Possibilities':'سوريا سيفيك — آفاق جديدة للحياة العامة','Title, author, or topic':'العنوان أو الكاتب أو الموضوع','An idea, a question, or how you’d like to take part.':'فكرة أو سؤال أو طريقة تود المساهمة بها.'})
 months={'January':'يناير','February':'فبراير','March':'مارس','April':'أبريل','May':'مايو','June':'يونيو','July':'يوليو','August':'أغسطس','September':'سبتمبر','October':'أكتوبر','November':'نوفمبر','December':'ديسمبر'}
@@ -84,7 +89,7 @@ print('Built 7 Arabic pages, linked existing Arabic articles, and added language
 for p in (OUT/'ar/publications').glob('*/index.html'):
  s=p.read_text()
  def chrome(m):
-  return re.sub(r'>([^<>]+)<',lambda n:'>'+escape(tr(n[1]))+'<',m[0])
+  return re.sub(r'>([^<>]+)<',lambda n:'>'+escape(tr(unescape(n[1])))+'<',m[0])
  s=re.sub(r'<header class="site-header.*?</header>',chrome,s,flags=re.S)
  s=re.sub(r'<footer.*?</footer>',chrome,s,flags=re.S)
  s=s.replace('>Published by Syria Civic.<','>نشرته سوريا سيفيك.<').replace('>All publications →<','>جميع المنشورات ←<')

@@ -261,7 +261,7 @@ def main():
     if problems:
         sys.exit('Publications not built:\n- ' + '\n- '.join(problems))
     # Newest first; anything marked Featured goes ahead of the rest (newest featured first).
-    records.sort(key=lambda r: r['date'], reverse=True)
+    records.sort(key=lambda r: (r['date'], r['slug']), reverse=True)
     records.sort(key=lambda r: not r.get('featured'))
 
     # Everything below is generated, so stale pages (including un-published ones) are removed.
@@ -276,6 +276,9 @@ def main():
             if has_page(r, lang):
                 try:
                     r['_html'][lang] = convert(r, lang, '../../../' if lang == 'ar' else '../../')
+                    if r.get('url'):
+                        more = 'اقرأ المزيد على' if lang == 'ar' else 'Read more at'
+                        r['_html'][lang] += f'<p><a class="button primary" href="{e(r["url"])}" target="_blank" rel="noopener">{more} {e(r["source"])}</a></p>'
                 except ValueError as err:
                     problems.append(f'{r["_file"]}: could not convert the {lang} body: {err}')
     if problems:

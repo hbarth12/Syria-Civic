@@ -4,5 +4,5 @@ the build on any missing link or any draft that reached the site."""
 from pathlib import Path
 import subprocess,sys
 root=Path(__file__).resolve().parent
-for script in ['build_publications.py','build_records.py','build_about.py','build_futures.py','build_sada.py','build_donate.py','build_arabic.py','build_seo.py','check_site.py']:
+for script in ['build_publications.py','build_records.py','build_about.py','build_futures.py','build_sada.py','build_donate.py','build_arabic.py','build_seo.py','sync_asset_versions.py','check_site.py']:
  subprocess.run([sys.executable,str(root/script)],check=True)

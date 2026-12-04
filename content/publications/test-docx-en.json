@@ -1,0 +1,36 @@
+{
+  "draft": false,
+  "featured": false,
+  "type": "commentary",
+  "slug": "test-docx-en",
+  "date": "2020-01-01",
+  "monthOnly": false,
+  "source": "Syria Civic",
+  "url": "",
+  "image": "assets/nsls/uploads/damascus-university-internal-view.jpg",
+  "imageFit": false,
+  "en": {
+    "title": "TEST docx – Bringing Syria’s Scholars Back In",
+    "homepageTitle": "",
+    "author": "Vincent Sanfedele",
+    "readTime": "8 min read",
+    "topics": [],
+    "description": "By creating pathways for remote teaching, temporary return and research collaboration, Syria can begin recovering the expertise lost through years of repression and war.",
+    "imageAlt": "",
+    "pdf": "",
+    "body": "",
+    "docx": "/uploads/test-docx-en.docx"
+  },
+  "ar": {
+    "title": "",
+    "homepageTitle": "",
+    "author": "",
+    "readTime": "",
+    "topics": [],
+    "description": "",
+    "imageAlt": "",
+    "pdf": "",
+    "body": "",
+    "docx": ""
+  }
+}

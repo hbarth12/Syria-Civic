@@ -28,7 +28,7 @@ for p in pages:
   desc=next((text(x) for x in paragraphs if len(text(x))>90),title)
   if len(desc)>180:desc=desc[:177].rsplit(' ',1)[0]+'…'
  s=re.sub(r'<meta (?:name|property)="(?:description|og:[^"]*|twitter:[^"]*)"[^>]*>','',s)
- s=re.sub(r'<!-- SEO START -->.*?<!-- SEO END -->','',s,flags=re.S)
+ s=re.sub(r'<!-- SEO START -->.*?<!-- SEO END -->\n?','',s,flags=re.S)
  tags=[f'<meta name="description" content="{escape(desc,quote=True)}">',f'<meta property="og:title" content="{escape(title,quote=True)}">',f'<meta property="og:description" content="{escape(desc,quote=True)}">','<meta property="og:site_name" content="Syria Civic">','<meta property="og:type" content="website">','<meta name="twitter:card" content="summary">',f'<meta name="twitter:title" content="{escape(title,quote=True)}">',f'<meta name="twitter:description" content="{escape(desc,quote=True)}">']
  if base:
   tags += [f'<link rel="canonical" href="{url(p)}">',f'<meta property="og:url" content="{url(p)}">',f'<meta property="og:image" content="{base}/assets/favicon.png">','<meta property="og:image:alt" content="Syria Civic">']

@@ -7,11 +7,11 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'dist'
 M=dict(line.split('|',1) for line in (ROOT/'content/ar-ui.txt').read_text().splitlines() if '|' in line)
 records=json.loads((OUT/'content/nsls-publications.json').read_text())['publications']
 for r in records:
- for key in ['title','description','author','label','imageAlt']:
+ for key in ['title','homepageTitle','description','author','label','imageAlt']:
   if r['en'].get(key) and r['ar'].get(key):M[r['en'][key]]=r['ar'][key]
 # Titles without a supplied Arabic article still receive an Arabic listing label.
 M.update({'Can the People’s Assembly Hold the Government Accountable? Lessons from Syria’s First Ministerial Hearings':'هل يستطيع مجلس الشعب مساءلة الحكومة؟ دروس من أولى جلسات الاستماع الوزارية في سوريا','Can the People’s Assembly Hold the Government Accountable?':'هل يستطيع مجلس الشعب مساءلة الحكومة؟','Relative Power Within Syrian Legislature':'موازين القوى داخل السلطة التشريعية السورية','Nadia Asaad and Lojean Hersi':'نادية أسعد ولوجين هرسي','Sanjana Kumar':'سانجانا كومار','Vincent Sanfedele':'فينسنت سانفيديلي','Alexander C. Grenier':'ألكسندر سي. غرينييه','Al-Monitor':'المونيتور','Middle East Institute':'معهد الشرق الأوسط','Syria Civic — Imagining New Political Possibilities':'سوريا سيفيك — آفاق جديدة للحياة العامة','Title, author, or topic':'العنوان أو الكاتب أو الموضوع','An idea, a question, or how you’d like to take part.':'فكرة أو سؤال أو طريقة تود المساهمة بها.'})
-months={'August':'أغسطس','October':'أكتوبر','May':'مايو','July':'يوليو','September':'سبتمبر','November':'نوفمبر'}
+months={'January':'يناير','February':'فبراير','March':'مارس','April':'أبريل','May':'مايو','June':'يونيو','July':'يوليو','August':'أغسطس','September':'سبتمبر','October':'أكتوبر','November':'نوفمبر','December':'ديسمبر'}
 unknown=set()
 def tr(s):
  t=s.strip()
@@ -55,7 +55,7 @@ class Arabic(HTMLParser):
  def handle_comment(self,s):pass
 for name in main:
  source=(OUT/name).read_text()
- source=re.sub(r'<a class="language-switch".*?</a>','',source)
+ source=re.sub(r'(?:\n[ \t]*)?<a class="language-switch".*?</a>','',source)
  parser=Arabic();parser.feed(source);result=''.join(parser.parts)
  # Keep filter values matched to the unmodified card metadata.
  for en in ['Commentary','Memo','Policy Paper']:
@@ -67,7 +67,7 @@ for name in main:
  (OUT/'ar'/name).write_text(result)
 # Add corresponding-page language switches throughout, including existing Arabic articles.
 for p in OUT.rglob('*.html'):
- s=p.read_text();s=re.sub(r'<a class="language-switch".*?</a>','',s)
+ s=p.read_text();s=re.sub(r'(?:\n[ \t]*)?<a class="language-switch".*?</a>','',s)
  rel=p.relative_to(OUT);is_ar=rel.parts[0]=='ar'
  target=OUT/Path(*rel.parts[1:]) if is_ar else OUT/'ar'/rel
  if not target.exists():target=OUT/('publications.html' if is_ar else 'ar/publications.html')

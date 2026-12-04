@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
   "routes": [
     { "src": "^/record-drafts(?:/.*)?$", "status": 404, "dest": "/__record-drafts-are-never-published" },
     { "handle": "filesystem" }

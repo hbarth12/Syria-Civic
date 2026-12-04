@@ -1,0 +1,5 @@
+# Local Parliamentary Record draft previews (never deploy)
+record-workflow/preview/
+
+.DS_Store
+__pycache__/

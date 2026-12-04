@@ -13,7 +13,7 @@ if a publication is invalid, a listing can never link to a page that does not ex
 """
 import hashlib, json, re, shutil, subprocess, sys, tempfile, unicodedata
 from datetime import datetime
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -128,6 +128,19 @@ def pandoc(args, data=None, cwd=None):
     return run.stdout.decode('utf-8')
 
 
+def plain_text(fragment):
+    return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', fragment)).split())
+
+
+def drop_repeated_title(html, title):
+    """Drop the body's first paragraph (or heading) if its text is exactly the article's title:
+    the page already shows the title above the article."""
+    first = re.match(r'\s*<(p|h[1-6])\b[^>]*>(.*?)</\1>\s*', html, re.S)
+    if first and title and plain_text(first[2]) == ' '.join(title.split()):
+        return html[first.end():]
+    return html
+
+
 def convert(r, lang, prefix):
     """Turn the body (or the uploaded .docx, which wins) into HTML."""
     t, slug = r[lang], r['slug']
@@ -136,9 +149,9 @@ def convert(r, lang, prefix):
             args, data = ['-f', 'docx', '--extract-media=.', str(source_file(t['docx']))], None
         else:
             args, data = ['-f', 'gfm+footnotes'], (t.get('body') or '').encode('utf-8')
-        html = pandoc(args, data, tmp)
+        html = drop_repeated_title(pandoc(args, data, tmp), t.get('title'))
         if '<h1' in html:                                     # the page title is the only <h1>
-            html = pandoc(['--shift-heading-level-by=1', *args], data, tmp)
+            html = drop_repeated_title(pandoc(['--shift-heading-level-by=1', *args], data, tmp), t.get('title'))
         # Images inside a .docx are copied next to the article with safe names.
         media = Path(tmp) / 'media'
         for img in sorted(media.rglob('*')) if media.exists() else []:

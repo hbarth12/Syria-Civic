@@ -153,20 +153,19 @@ content:
             description: >-
               Keep under about 3 MB (in Acrobat or Preview: "Reduce File Size"). Any file name works:
               the site gives it a clean address.
-          - name: body
-            label: Article text
-            type: rich-text
-            description: >-
-              Paste from Word or Google Docs. Bold, italics, links, headings, lists and block quotes are kept.
-              Footnotes are not: for an article with footnotes, upload the .docx below instead.
           - name: docx
-            label: Word file (.docx, optional)
+            label: Word file (.docx)
             type: file
             options:
               extensions: [docx]
             description: >-
-              Only use this for articles with footnotes. It replaces the body above. Keep under about 3 MB
-              (images inside the document count). From Google Docs: File → Download → Microsoft Word (.docx).
+              Export from Google Docs with File > Download > Microsoft Word (.docx). Use Heading 2 for section
+              headings. Don't repeat the article title in the document. Footnotes will work.
+          - name: body
+            label: Article text (only for small edits to existing articles)
+            type: rich-text
+            description: >-
+              Don't paste from Google Docs. It makes everything bold. If a Word file is attached, it replaces this text.
 
       - name: ar
         label: العربية (Arabic)
@@ -204,16 +203,16 @@ content:
             description: >-
               Keep under about 3 MB. Arabic file names are fine: the site gives the file a clean address.
               If empty, the Arabic page links to the English PDF.
-          - name: body
-            label: نص المقال (Article text)
-            type: rich-text
-            description: >-
-              Paste from Word or Google Docs. The editor may show Arabic left-aligned; the published page is right-to-left.
-              Footnotes are not kept: for an article with footnotes, upload the .docx below instead.
           - name: docx
-            label: ملف Word (.docx, optional)
+            label: ملف Word (Word file, .docx)
             type: file
             options:
               extensions: [docx]
             description: >-
-              Only use this for articles with footnotes. It replaces the body above. Keep under about 3 MB.
+              Export from Google Docs with File > Download > Microsoft Word (.docx). Use Heading 2 for section
+              headings. Don't repeat the article title in the document. Footnotes will work.
+          - name: body
+            label: نص المقال (Article text, only for small edits to existing articles)
+            type: rich-text
+            description: >-
+              Don't paste from Google Docs. It makes everything bold. If a Word file is attached, it replaces this text.

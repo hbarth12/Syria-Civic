@@ -84,6 +84,8 @@ def validate(r):
         problems.append(f'{f}: date "{r.get("date")}" must look like 2026-11-28')
     if not r['en'].get('title'):
         problems.append(f'{f}: the English title is empty')
+    if not (r.get('image') or '').strip():
+        problems.append(f'{f}: an image is required (it is shown on the homepage and the publications page)')
     for label, value in [('image', r.get('image'))] + [(f'{l} {k}', r[l].get(k)) for l in ('en', 'ar') for k in ('pdf', 'docx')]:
         path = source_file(value)
         if path is not None and not path.is_file():

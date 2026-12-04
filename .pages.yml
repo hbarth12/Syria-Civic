@@ -99,6 +99,7 @@ content:
       - name: image
         label: Image
         type: image
+        required: true
         description: >-
           Shown on the article, the homepage and the publications page. JPEG, ideally under 1 MB and about
           2000 pixels wide. Keep every upload under about 3 MB: larger files may fail to save.

@@ -1,7 +1,7 @@
 # Parliamentary Record draft agent
 
 ## Authorized scope
-Find recordings of Syrian parliamentary meetings and prepare local bilingual website drafts for the editor. Never deploy or place new work in the public record collection without review. Local draft pages are not a security boundary: keep `dist/record-drafts` out of any hosting upload.
+Find recordings of Syrian parliamentary meetings and prepare local bilingual website drafts for the editor. Never deploy or place new work in the public record collection without review. Draft pages are rendered to `record-workflow/preview/`, which is git-ignored and outside `dist/`, so they are never deployed. Never copy them into `dist/`.
 
 ## Discover and track
 Search Arabic and English for full recordings of مجلس الشعب hearings, plenary meetings, and committee meetings. Start with the broadcaster behind the existing Al-Souriya recording https://www.youtube.com/watch?v=ivR_t9PEJ6Q and verifiable official parliamentary or broadcaster channels. Verify channel identity from actual source pages, do not assume similarly named channels are official. Distinguish dates of meetings from upload dates, full sessions from clips, and studio commentary from proceedings. Do not claim every meeting has been found.
@@ -16,6 +16,6 @@ Save untouched source captions with timestamps under `sources/<video-id>/`. Clea
 Compare both versions for omissions and differences in names, numbers, dates, negation, and policy terminology. Record source coverage and review issues in `<slug>.review.md`. Label machine-assisted drafts and distinguish editorial speaker labels from those supplied by the source. Use `transcriptFormat: edited` for cleaned transcripts rather than claiming verbatim accuracy. No draft is complete until both languages cover all available source segments; partial drafts remain explicitly partial.
 
 ## Output
-Write `drafts/<slug>.json` using the example schema. Do not alter published source records. Run `python3 scripts/build_records.py` from the project root. This renders `dist/record-drafts/index.html` and individual review pages without adding them to the public collection. Verify all local links, both RTL Arabic and English, source timestamps, and completeness. Notify the editor when a reviewable draft is ready or a new blocker requires action. Stay quiet for unchanged or duplicate discoveries.
+Write `drafts/<slug>.json` using the example schema. Do not alter published source records. Run `python3 scripts/build_records.py` from the project root. This renders `record-workflow/preview/index.html` and individual review pages (open them locally in a browser) without adding them to the public collection. Verify all local links, both RTL Arabic and English, source timestamps, and completeness. Notify the editor when a reviewable draft is ready or a new blocker requires action. Stay quiet for unchanged or duplicate discoveries.
 
 Promotion to the public collection is an editor-authorized separate step. Copy approved JSON to `dist/content/parliamentary-record/`, remove draft status, and rebuild; never infer approval from elapsed time.
